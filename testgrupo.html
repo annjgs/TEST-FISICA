@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Test de Física - ¿Qué grupo de investigación te conviene?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f2a 0%, #0f172a 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #1e293b, #0f172a);
+            border-radius: 48px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 32px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ffffff, #a5f3fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge-info {
+            background: #1e293b;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #38bdf8;
+            margin-top: 16px;
+        }
+
+        .questions-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 32px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .progress-bar {
+            background: #1e293b;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3b82f6, #a855f7);
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            background: #0f172a;
+            border-radius: 32px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            transition: all 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.15);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .q-num {
+            background: #3b82f6;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #1e293b;
+            padding: 12px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .option-item:hover {
+            background: #2d3a5e;
+            border-color: #3b82f6;
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .option-label {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .actions {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #3b82f6;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: scale(0.98);
+        }
+
+        #resetBtn {
+            background: #475569;
+        }
+
+        #resetBtn:hover {
+            background: #334155;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 40px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 20px 35px -12px black;
+        }
+
+        .result-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #facc15;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .result-sub {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .group-main {
+            background: #3b82f620;
+            border-left: 6px solid #facc15;
+            padding: 20px;
+            border-radius: 28px;
+            margin: 20px 0;
+        }
+
+        .group-name {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #facc15;
+        }
+
+        .group-desc {
+            color: #cbd5e1;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .group-second {
+            background: #1e293b;
+            padding: 16px;
+            border-radius: 24px;
+            margin-top: 20px;
+        }
+
+        .scores-summary {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 24px;
+            font-size: 0.7rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #7f1a1a;
+            color: #fecaca;
+            padding: 14px;
+            border-radius: 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #475569;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 650px) {
+            .questions-panel {
+                padding: 18px;
+            }
+            .question-card {
+                padding: 18px;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+            .option-label {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="hero">
+        <h1> Test de Física</h1>
+        <p>Descubre cuál de los 10 grupos de investigación se alinea con tus intereses y habilidades</p>
+        <div class="badge-info"> Vamo a darle uwu  </div>
+    </div>
+
+    <div class="questions-panel">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="questionsContainer"></div>
+        <div class="actions">
+            <button id="submitBtn"> Ver mi grupo ideal UwU </button>
+            <button id="resetBtn">⟳ Reiniciar test</button>
+        </div>
+        <div id="resultContainer"></div>
+    </div>
+    <footer>Basado en intereses, habilidades matemáticas, experimentales y sociales. ¡Cada respuesta cuenta!</footer>
+</div>
+
+<script>
+    //  DEFINICIÓN DE LAS 25 PREGUNTAS
+    const QUESTIONS = [
+        { text: "¿Qué actividad disfrutas más?",
+          options: [
+            { label: "Desarrollar modelos matemáticos abstractos", points: { grav:2, teo_sol:2, quantic:2 } },
+            { label: "Diseñar y construir un montaje experimental", points: { pelic:2, optica_c:2, metal:2, ing_mat:2 } },
+            { label: "Analizar datos de observaciones naturales", points: { ambiental:2, grav:1 } },
+            { label: "Enseñar o divulgar conceptos científicos", points: { educa:3 } }
+          ] },
+        { text: "¿Qué tan cómodo te sientes con matemáticas avanzadas?",
+          options: [
+            { label: "Muy cómodo, es mi fortaleza", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Cómodo hasta cierto punto, prefiero aplicarlas", points: { trans:2, optica_c:2, pelic:1 } },
+            { label: "Prefiero evitar matemáticas muy abstractas", points: { educa:2, ambiental:2, ing_mat:2 } },
+            { label: "Me defiendo, pero no es lo que más me gusta", points: { metal:2, pelic:2 } }
+          ] },
+        { text: "¿Qué prefieres leer: un artículo teórico o experimental?",
+          options: [
+            { label: "Teórico, con muchas ecuaciones", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Experimental, con detalles de montaje", points: { pelic:3, optica_c:2, metal:3, ing_mat:3 } },
+            { label: "Ambos por igual", points: { trans:2, ambiental:2 } },
+            { label: "Artículos de divulgación o educativos", points: { educa:3 } }
+          ] },
+        { text: "¿Te gusta trabajar con instrumentos de precisión y calibrarlos?",
+          options: [
+            { label: "Mucho, es algo que disfruto", points: { pelic:3, optica_c:3, metal:3, ing_mat:3 } },
+            { label: "Regular, no me molesta pero no es mi pasión", points: { trans:2, ambiental:2 } },
+            { label: "Prefiero evitarlo, me estresa", points: { grav:2, teo_sol:2, quantic:2, educa:1 } },
+            { label: "Depende del instrumento", points: { optica_c:2, pelic:1 } }
+          ] },
+        { text: "¿Qué tipo de validación de resultados te parece más sólida?",
+          options: [
+            { label: "Demostración matemática rigurosa", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Reproducción experimental por múltiples laboratorios", points: { pelic:3, optica_c:2, metal:3, ing_mat:3 } },
+            { label: "Consistencia con observaciones del mundo real", points: { ambiental:3, grav:1, trans:1 } },
+            { label: "Utilidad práctica y aplicaciones tecnológicas", points: { ing_mat:3, pelic:2, metal:2 } }
+          ] },
+        { text: "¿Qué lenguaje o herramienta de programación dominas o te gustaría dominar?",
+          options: [
+            { label: "Python con librerías científicas", points: { quantic:3, grav:2, teo_sol:2, trans:2, ambiental:2 } },
+            { label: "MATLAB para simulaciones numéricas", points: { grav:2, optica_c:2, trans:2 } },
+            { label: "C/C++ o Fortran para alto rendimiento", points: { grav:2, teo_sol:2, quantic:2 } },
+            { label: "No programo, o solo lo básico", points: { pelic:2, metal:2, educa:2, ing_mat:2 } },
+            { label: "R para estadística ambiental", points: { ambiental:3 } }
+          ] },
+        { text: "¿Qué tan importante es la simulación numérica en tu investigación ideal?",
+          options: [
+            { label: "Esencial, no concibo mi trabajo sin ella", points: { grav:3, teo_sol:3, quantic:3, trans:2 } },
+            { label: "Útil, pero complemento experimental", points: { pelic:2, metal:2, optica_c:2, ing_mat:2 } },
+            { label: "Prefiero datos reales", points: { ambiental:3, pelic:1 } },
+            { label: "Prefiero teoría analítica pura", points: { grav:2, teo_sol:2, quantic:1 } }
+          ] },
+        { text: "¿Te interesa el aprendizaje automático aplicado a la física?",
+          options: [
+            { label: "Mucho, revolucionará la física", points: { quantic:2, ambiental:3, teo_sol:2 } },
+            { label: "Algo, especialmente para análisis de grandes datos", points: { ambiental:3, trans:2, pelic:1 } },
+            { label: "Poco, prefiero métodos tradicionales", points: { grav:2, metal:2, educa:1 } },
+            { label: "Me interesa desde la enseñanza", points: { educa:3 } }
+          ] },
+        { text: "¿Qué tan grande es tu tolerancia a trabajar con grandes volúmenes de datos?",
+          options: [
+            { label: "Alta, no me abruma", points: { ambiental:3, quantic:2, grav:2 } },
+            { label: "Media, si están organizados", points: { trans:2, pelic:2, metal:2 } },
+            { label: "Baja, prefiero sistemas pequeños", points: { optica_c:2, teo_sol:2, educa:1 } },
+            { label: "Depende del contexto", points: { ing_mat:2 } }
+          ] },
+        { text: "¿Te gustaría desarrollar tus propios códigos de simulación desde cero?",
+          options: [
+            { label: "Sí, es un reto que me motiva", points: { grav:3, teo_sol:3, quantic:3, trans:2 } },
+            { label: "Prefiero usar códigos existentes", points: { ambiental:3, pelic:2, metal:2, ing_mat:2 } },
+            { label: "No me interesa programar", points: { educa:3, pelic:1, metal:1 } },
+            { label: "Sí, pero solo algoritmos sencillos", points: { trans:2, optica_c:1 } }
+          ] },
+        { text: "¿Qué tamaño de sistema te resulta más interesante estudiar?",
+          options: [
+            { label: "Escala atómica / subatómica", points: { teo_sol:3, quantic:3, optica_c:2 } },
+            { label: "Nanométrica (películas, nanopartículas)", points: { pelic:3, trans:2, ing_mat:3 } },
+            { label: "Macroscópica (materiales a granel)", points: { metal:3, ing_mat:2, trans:2 } },
+            { label: "Planetaria o cósmica", points: { grav:4, ambiental:2 } },
+            { label: "Escalas múltiples (multi-escala)", points: { trans:3, ambiental:2 } }
+          ] },
+        { text: "¿Qué tipo de sistemas físicos te fascinan más?",
+          options: [
+            { label: "Sistemas cuánticos (átomos, fotones, entanglement)", points: { optica_c:3, quantic:3, teo_sol:2 } },
+            { label: "Gravitacionales (agujeros negros, ondas)", points: { grav:4 } },
+            { label: "Materia condensada (cristales, superconductores)", points: { teo_sol:3, trans:2, metal:3 } },
+            { label: "Sistemas ambientales complejos", points: { ambiental:4 } },
+            { label: "Materiales funcionales (ferroeléctricos, magnéticos)", points: { trans:3, ing_mat:3 } }
+          ] },
+        { text: "¿Te interesa la termodinámica de procesos irreversibles?",
+          options: [
+            { label: "Mucho, área fascinante", points: { trans:3, metal:3, ambiental:2 } },
+            { label: "Algo, especialmente aplicada a materiales", points: { pelic:2, ing_mat:2 } },
+            { label: "Poco, prefiero sistemas reversibles", points: { grav:3, teo_sol:2, quantic:2 } },
+            { label: "No sé bien qué es", points: { educa:1 } }
+          ] },
+        { text: "¿Prefieres sistemas en equilibrio o fuera de equilibrio?",
+          options: [
+            { label: "En equilibrio, elegantes matemáticamente", points: { teo_sol:3, grav:2 } },
+            { label: "Fuera de equilibrio, interesantes y realistas", points: { trans:3, metal:3, ambiental:3 } },
+            { label: "Ambos, según el problema", points: { quantic:2, optica_c:2, ing_mat:2 } },
+            { label: "Sin preferencia clara", points: { pelic:2, educa:2 } }
+          ] },
+        { text: "¿Qué tan relevante es la simetría en tu forma de pensar la física?",
+          options: [
+            { label: "Fundamental, todo lo abordo desde simetrías", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Útil pero no siempre principal", points: { trans:2, optica_c:2, metal:2 } },
+            { label: "No le doy mucha importancia", points: { ambiental:2, educa:2, ing_mat:2 } },
+            { label: "Me interesa la ruptura de simetría", points: { trans:3, pelic:2 } }
+          ] },
+        { text: "¿Qué aplicación tecnológica te motiva más?",
+          options: [
+            { label: "Computación cuántica y criptografía", points: { quantic:4, optica_c:2 } },
+            { label: "Materiales para energías renovables", points: { ing_mat:3, trans:2, ambiental:2 } },
+            { label: "Recubrimientos ópticos o electrónicos", points: { pelic:3, optica_c:2 } },
+            { label: "Sensores ambientales", points: { ambiental:4 } },
+            { label: "Aleaciones metálicas avanzadas", points: { metal:3, ing_mat:2 } }
+          ] },
+        { text: "¿Te interesa la relación entre ciencia y políticas públicas?",
+          options: [
+            { label: "Mucho, quiero impacto en decisiones", points: { ambiental:3, educa:3 } },
+            { label: "Algo, pero no prioridad", points: { ing_mat:2, metal:1 } },
+            { label: "Poco, prefiero ciencia pura", points: { grav:3, teo_sol:3, quantic:2 } },
+            { label: "Desde la enseñanza de la ciencia", points: { educa:4 } }
+          ] },
+        { text: "¿Qué tan importante es la transferencia a la industria?",
+          options: [
+            { label: "Muy importante, quiero patentar", points: { pelic:3, ing_mat:4, metal:3 } },
+            { label: "Importante pero no principal", points: { trans:2, optica_c:2 } },
+            { label: "Poco, prefiero academia pura", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Transferencia educativa (escuelas, museos)", points: { educa:4 } }
+          ] },
+        { text: "¿Te gusta trabajar en proyectos interdisciplinarios?",
+          options: [
+            { label: "Sí, mucho, me enriquece", points: { ambiental:3, ing_mat:3, pelic:2, metal:2 } },
+            { label: "Depende de la disciplina", points: { trans:2, educa:2 } },
+            { label: "Prefiero solo físicos", points: { grav:3, teo_sol:3, quantic:2 } },
+            { label: "Me gusta solo si necesario", points: { optica_c:2 } }
+          ] },
+        { text: "¿Qué tipo de impacto social prefieres?",
+          options: [
+            { label: "Tecnológico (nuevos dispositivos)", points: { pelic:3, ing_mat:3, metal:3, quantic:2 } },
+            { label: "Ambiental (mitigar cambio climático)", points: { ambiental:4 } },
+            { label: "Educativo (formar personas)", points: { educa:4 } },
+            { label: "Fundamental (ampliar conocimiento)", points: { grav:3, teo_sol:3, quantic:3, trans:1 } }
+          ] },
+        { text: "¿Qué tan paciente eres para tareas meticulosas y repetitivas?",
+          options: [
+            { label: "Muy paciente", points: { pelic:3, metal:3, optica_c:3, trans:2 } },
+            { label: "Algo paciente, pero me canso", points: { ambiental:2, ing_mat:2, educa:1 } },
+            { label: "Poco paciente, necesito variedad", points: { grav:2, quantic:2, teo_sol:2 } },
+            { label: "Depende de la tarea", points: { trans:1 } }
+          ] },
+        { text: "¿Qué habilidad blanda te describe mejor?",
+          options: [
+            { label: "Comunicación clara y didáctica", points: { educa:4 } },
+            { label: "Liderazgo y organización", points: { pelic:2, metal:2, ambiental:2, ing_mat:2 } },
+            { label: "Pensamiento crítico", points: { grav:2, teo_sol:2, quantic:2, trans:2 } },
+            { label: "Creatividad e intuición física", points: { grav:1, teo_sol:1, quantic:1, trans:1, pelic:1, optica_c:1, metal:1, ing_mat:1, ambiental:1, educa:1 } }
+          ] },
+        { text: "¿Qué tan importante es publicar artículos de alto impacto?",
+          options: [
+            { label: "Muy importante, mi métrica de éxito", points: { grav:3, teo_sol:3, quantic:3, optica_c:2 } },
+            { label: "Importante, pero no lo más importante", points: { trans:2, pelic:2, metal:2, ing_mat:2 } },
+            { label: "Prefiero impacto práctico/social", points: { ambiental:3, educa:3 } },
+            { label: "Me es indiferente", points: { educa:1 } }
+          ] },
+        { text: "¿Te gusta viajar para trabajo de campo o colaboraciones?",
+          options: [
+            { label: "Sí, mucho, me motiva", points: { ambiental:4, grav:2, educa:2 } },
+            { label: "Ocasionalmente, prefiero estabilidad", points: { pelic:2, metal:2, ing_mat:2 } },
+            { label: "Prefiero laboratorio fijo", points: { optica_c:3, trans:2 } },
+            { label: "Prefiero teoría desde oficina", points: { grav:3, teo_sol:3, quantic:3 } }
+          ] },
+        { text: "¿Qué tipo de supervisión prefieres?",
+          options: [
+            { label: "Autonomía total, defino mi rumbo", points: { grav:3, teo_sol:3, quantic:3 } },
+            { label: "Guía clara pero con iniciativa", points: { trans:2, optica_c:2, metal:2, pelic:2 } },
+            { label: "Trabajo colaborativo muy cercano", points: { ambiental:2, educa:3, ing_mat:2 } },
+            { label: "Me adapto a diferentes estilos", points: { educa:2, grav:1, teo_sol:1 } }
+          ] }
+    ];
+
+    const GROUP_NAMES = {
+        grav: "🌌 Gravitación",
+        pelic: "🎬 Películas Delgadas (o gruesas :v)",
+        trans: "🔄 Transiciones de Fase y Materiales Funcionales",
+        teo_sol: "⚛️ Física Teórica del Estado Sólido",
+        optica_c: "🔦 Óptica Cuántica",
+        metal: "🏗️ Metalurgia Física y Teoría de Transiciones de Fase",
+        quantic: "💻 QuanTIC - Información y Complejidad Cuántica",
+        educa: "📚 Grupo Interinstitucional Ciencia, Acciones y Creencias",
+        ing_mat: "🧪 Grupo de Ingeniería de Nuevos Materiales",
+        ambiental: "🌍 Ciencias Ambientales y de la Tierra (ILAMA)"
+    };
+
+    const GROUP_DESCS = {
+        grav: "Te atraen las matemáticas abstractas, geometría diferencial y los fenómenos a escala cósmica. Disfrutas la relatividad, los agujeros negros y las ondas gravitacionales.",
+        pelic: "Te gusta la experimentación meticulosa, la síntesis de capas finas y caracterización de superficies. Eres hábil con equipos de vacío y microscopías.",
+        trans: "Te fascinan los cambios de fase, materiales funcionales que cambian propiedades. Combinas termodinámica, experimentación y modelado.",
+        teo_sol: "Eres una persona de modelos matemáticos, mecánica cuántica y simetrías. Te apasiona entender electrones en cristales y fenómenos topológicos.",
+        optica_c: "Te encanta la luz, los láseres y los efectos cuánticos. Tienes pulso para alinear óptica y mente para entender entanglement.",
+        metal: "Te gusta la metalurgia, aleaciones, tratamientos térmicos y microestructura. Combinas teoría de transformaciones con trabajo de taller.",
+        quantic: "Eres fan de la computación cuántica, algoritmos, información y complejidad. Programas en Qiskit y te maravilla la superposición cuántica.",
+        educa: "Tu pasión es enseñar, divulgar y reflexionar sobre la ciencia. Tienes habilidades sociales, empatía y quieres mejorar la educación científica.",
+        ing_mat: "Te mueve la innovación tecnológica: materiales más resistentes, conductores, polímeros funcionales. Te gusta la ingeniería de materiales.",
+        ambiental: "Te preocupa el planeta y aplicas la física a problemas reales: clima, recursos hídricos, energías renovables."
+    };
+
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let questionsContainer = document.getElementById("questionsContainer");
+    let resultContainer = document.getElementById("resultContainer");
+    let progressFill = document.getElementById("progressFill");
+
+    function renderQuestions() {
+        let html = "";
+        QUESTIONS.forEach((q, idx) => {
+            let selectedVal = userAnswers[idx];
+            html += `<div class="question-card" data-qidx="${idx}">
+                        <div class="question-text">
+                            <span class="q-num">${idx+1}</span>
+                            ${q.text}
+                        </div>
+                        <div class="options-group">`;
+            q.options.forEach((opt, optIdx) => {
+                let isChecked = (selectedVal === optIdx);
+                let checkedAttr = isChecked ? 'checked' : '';
+                html += `<div class="option-item" data-qidx="${idx}" data-optidx="${optIdx}">
+                            <input type="radio" name="q${idx}" id="q${idx}_opt${optIdx}" value="${optIdx}" ${checkedAttr}>
+                            <label class="option-label" for="q${idx}_opt${optIdx}">${opt.label}</label>
+                        </div>`;
+            });
+            html += `</div></div>`;
+        });
+        questionsContainer.innerHTML = html;
+        attachEvents();
+        updateProgress();
+    }
+
+    function attachEvents() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            let radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    userAnswers[i] = parseInt(e.target.value);
+                    updateProgress();
+                    removeWarning();
+                });
+            });
+            let divs = document.querySelectorAll(`.option-item[data-qidx="${i}"]`);
+            divs.forEach(div => {
+                div.addEventListener('click', (e) => {
+                    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+                        let radio = div.querySelector('input[type="radio"]');
+                        if (radio && !radio.checked) {
+                            radio.checked = true;
+                            radio.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    }
+                });
+            });
+        }
+    }
+
+    function updateProgress() {
+        let answered = userAnswers.filter(a => a !== null).length;
+        let percent = (answered / QUESTIONS.length) * 100;
+        progressFill.style.width = percent + "%";
+    }
+
+    function removeWarning() {
+        let warn = document.getElementById("warningMsg");
+        if (warn) warn.remove();
+    }
+
+    function computeScores() {
+        let scores = { grav:0, pelic:0, trans:0, teo_sol:0, optica_c:0, metal:0, quantic:0, educa:0, ing_mat:0, ambiental:0 };
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            let ans = userAnswers[i];
+            if (ans === null) continue;
+            let points = QUESTIONS[i].options[ans].points;
+            for (let [key, val] of Object.entries(points)) {
+                if (scores[key] !== undefined) scores[key] += val;
+            }
+        }
+        return scores;
+    }
+
+    function getTopGroups(scores) {
+        let entries = Object.entries(scores);
+        entries.sort((a,b) => b[1] - a[1]);
+        return { first: entries[0][0], second: entries[1][0], allScores: scores };
+    }
+
+    function displayResult() {
+        let allAnswered = userAnswers.every(a => a !== null);
+        if (!allAnswered) {
+            if (!document.getElementById("warningMsg")) {
+                let warn = document.createElement("div");
+                warn.id = "warningMsg";
+                warn.className = "warning";
+                warn.innerText = "⚠ Bebé, por fi responde todas las 25 preguntas antes de ver el resultado.";
+                resultContainer.appendChild(warn);
+            }
+            return;
+        }
+        removeWarning();
+        let scores = computeScores();
+        let { first, second, allScores } = getTopGroups(scores);
+        let html = `<div class="result-card">
+                        <div class="result-title"> Tu grupo ideal jsjs </div>
+                        <div class="result-sub">Basado en tus 25 respuestas</div>
+                        <div class="group-main">
+                            <div class="group-name">${GROUP_NAMES[first]}</div>
+                            <div class="group-desc">${GROUP_DESCS[first]}</div>
+                        </div>
+                        <div class="group-second">
+                            <strong> También encajarías bien en:</strong> ${GROUP_NAMES[second]}<br>
+                            <span style="font-size:0.85rem; color:#94a3b8;">${GROUP_DESCS[second]}</span>
+                        </div>
+                        <div class="scores-summary">
+                            Puntuaciones: ${Object.entries(allScores).map(([k,v]) => `${GROUP_NAMES[k].split(' ')[0]} ${v}`).join(' · ')}
+                        </div>
+                    </div>`;
+        resultContainer.innerHTML = html;
+    }
+
+    function resetTest() {
+        userAnswers.fill(null);
+        renderQuestions();
+        resultContainer.innerHTML = "";
+        removeWarning();
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", displayResult);
+    document.getElementById("resetBtn").addEventListener("click", resetTest);
+
+    renderQuestions();
+</script>
+</body>
+</html>
